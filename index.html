@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a Bakery Minmax</title>
+<meta name="description" content="Every recipe in the Roblox game Build a Bakery, with recipe trees, ingredient costs, profit per hour, and the best plans for your ovens and assembler.">
+<meta name="theme-color" content="#FFF9FB">
+<link rel="icon" href="assets/site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/site/apple-touch-icon.png">
+<link rel="canonical" href="https://bakery.chaewon.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bakery.chaewon.io/">
+<meta property="og:site_name" content="Build a Bakery Minmax">
+<meta property="og:title" content="Build a Bakery Minmax">
+<meta property="og:description" content="Every Build a Bakery recipe, with recipe trees, profit per hour, and the best plans for your ovens.">
+<meta property="og:image" content="https://bakery.chaewon.io/assets/site/og.png">
+<meta property="og:image:secure_url" content="https://bakery.chaewon.io/assets/site/og.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Build a Bakery Minmax, with six recipe cards from the game">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bakery.chaewon.io/assets/site/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" integrity="sha384-5TcZemv2l/9On385z///+d7MSYlvIEw9FuZTIdZ14vJLqWphw7e7ZPuOiCHJcFCP" crossorigin="anonymous">
+<link rel="stylesheet" href="app.css?v=dev">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#">Build a Bakery Minmax</a>
+  <nav>
+    <a href="#" data-v="recipes">Recipes</a>
+    <a href="#ledger" data-v="ledger">Ledger</a>
+    <a href="#plans" data-v="plans">Minmax</a>
+    <a href="#faq" data-v="faq">FAQ</a>
+  </nav>
+  <form class="find" id="find">
+    <div class="qbox">
+      <input id="findq" placeholder="Find a recipe or ingredient" aria-label="Find a recipe or ingredient" aria-keyshortcuts="/" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="findlist" aria-autocomplete="list">
+      <button type="button" class="clear" id="findx" hidden aria-label="Clear search">×</button>
+    </div>
+    <ul id="findlist" hidden role="listbox"></ul>
+  </form>
+</header>
+<main id="view"></main>
+<footer class="foot">
+  <a href="https://github.com/kai-wei-mo/roblox-build-a-bakery-wiki" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg></a>
+  <span id="ver">dev</span>
+  <span>Fan-made, not affiliated with Roblox or Build a Bakery.</span>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js" integrity="sha384-cMkvdD8LoxVzGF/RPUKAcvmm49FQ0oxwDF3BGKtDXcEc+T1b2N+teh/OJfpU0jr6" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script src="app.js?v=dev"></script>
+</body>
+</html>

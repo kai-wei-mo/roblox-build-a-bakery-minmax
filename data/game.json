@@ -1,0 +1,1846 @@
+{
+  "quality": {
+    "Tasty": {
+      "mult": 1.1,
+      "chance": 0.36
+    },
+    "Golden": {
+      "mult": 1.5,
+      "chance": 0.27
+    },
+    "Glistening": {
+      "mult": 2,
+      "chance": 0.09
+    }
+  },
+  "shop": {
+    "customer_s": 10,
+    "case": 12,
+    "stand_small": 8,
+    "stand_big": 2,
+    "line": 3
+  },
+  "machines": {
+    "mixer": {
+      "count": 1,
+      "overhead_s": 5,
+      "speed": 1
+    },
+    "oven": {
+      "count": 4,
+      "level": 4,
+      "batch": 3,
+      "overhead_s": 15,
+      "speed": 2.25,
+      "extra_item_time": 0.75
+    },
+    "assembler": {
+      "count": 1,
+      "level": 4,
+      "overhead_s": 30,
+      "speed": 1,
+      "batch": 3,
+      "extra_item_time": 0.75
+    }
+  },
+  "ingredients": {
+    "Flour": {
+      "cost": 2,
+      "rarity": "common",
+      "prep_s": 0
+    },
+    "Milk": {
+      "cost": 4,
+      "rarity": "common",
+      "prep_s": 0
+    },
+    "Butter": {
+      "cost": 5,
+      "rarity": "common",
+      "prep_s": 0
+    },
+    "Egg": {
+      "cost": 5,
+      "rarity": "common",
+      "prep_s": 0
+    },
+    "Chocolate": {
+      "cost": 10,
+      "rarity": "common",
+      "prep_s": 0
+    },
+    "Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "Apple": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Blueberry": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Banana": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Carrot": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Lemon": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Apricot": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Pumpkin": {
+      "cost": 60,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Anko": {
+      "cost": 240,
+      "rarity": "rare",
+      "prep_s": 0
+    },
+    "Vanilla": {
+      "cost": 300,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "Cinnamon": {
+      "cost": 300,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "Cream Cheese": {
+      "cost": 300,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "Pear": {
+      "cost": 300,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "Orange": {
+      "cost": 300,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "Strawberry": {
+      "cost": 1500,
+      "rarity": "legendary",
+      "prep_s": 0
+    },
+    "Coffee": {
+      "cost": 1500,
+      "rarity": "legendary",
+      "prep_s": 0
+    },
+    "Almond Flour": {
+      "cost": 1500,
+      "rarity": "legendary",
+      "prep_s": 0
+    },
+    "Matcha Powder": {
+      "cost": 500,
+      "rarity": "epic",
+      "prep_s": 0
+    }
+  },
+  "items": {
+    "Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1
+      },
+      "time_s": 2
+    },
+    "Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1
+      },
+      "time_s": 2
+    },
+    "Chocolate Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Chocolate": 1
+      },
+      "time_s": 2
+    },
+    "Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1
+      },
+      "time_s": 2
+    },
+    "Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "Custard": {
+      "machine": "mixer",
+      "inputs": {
+        "Milk": 1,
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "Whipped Peaks": {
+      "machine": "mixer",
+      "inputs": {
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "Lemon Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Lemon": 1
+      },
+      "time_s": 2
+    },
+    "Blueberry Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Blueberry": 1
+      },
+      "time_s": 2
+    },
+    "Apricot Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Apricot": 1
+      },
+      "time_s": 2
+    },
+    "Apple Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Apple": 1
+      },
+      "time_s": 2
+    },
+    "Pear Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Pear": 1
+      },
+      "time_s": 2
+    },
+    "Orange Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Orange": 1
+      },
+      "time_s": 2
+    },
+    "Vanilla Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Vanilla": 1
+      },
+      "time_s": 2
+    },
+    "Chocolate Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Chocolate": 1
+      },
+      "time_s": 2
+    },
+    "Choux Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Egg": 2
+      },
+      "time_s": 2
+    },
+    "Chocolate Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Chocolate": 1
+      },
+      "time_s": 2
+    },
+    "Banana Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Banana": 1
+      },
+      "time_s": 2
+    },
+    "Lemon Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Lemon": 1
+      },
+      "time_s": 2
+    },
+    "Carrot Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Carrot": 1
+      },
+      "time_s": 2
+    },
+    "Vanilla Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Vanilla": 1
+      },
+      "time_s": 2
+    },
+    "Strawberry Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Milk": 1,
+        "Egg": 1,
+        "Strawberry": 1
+      },
+      "time_s": 2
+    },
+    "Blueberry Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Blueberry": 1
+      },
+      "time_s": 2
+    },
+    "Lemon Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Lemon": 1
+      },
+      "time_s": 2
+    },
+    "Pumpkin Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Pumpkin": 1
+      },
+      "time_s": 2
+    },
+    "Cream Cheese Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Cream Cheese": 1
+      },
+      "time_s": 2
+    },
+    "Pear Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Pear": 1
+      },
+      "time_s": 2
+    },
+    "Red Bean Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Anko": 1
+      },
+      "time_s": 2
+    },
+    "Red Bean Custard": {
+      "machine": "mixer",
+      "inputs": {
+        "Milk": 1,
+        "Egg": 1,
+        "Anko": 1
+      },
+      "time_s": 2
+    },
+    "Red Bean Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Anko": 1
+      },
+      "time_s": 2
+    },
+    "Cream Cheese Custard": {
+      "machine": "mixer",
+      "inputs": {
+        "Milk": 1,
+        "Egg": 1,
+        "Cream Cheese": 1
+      },
+      "time_s": 2
+    },
+    "Vanilla Whipped Peaks": {
+      "machine": "mixer",
+      "inputs": {
+        "Egg": 1,
+        "Vanilla": 1
+      },
+      "time_s": 2
+    },
+    "Cinnamon Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Cinnamon": 1
+      },
+      "time_s": 2
+    },
+    "Orange Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Orange": 1
+      },
+      "time_s": 2
+    },
+    "Matcha Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Matcha Powder": 1
+      },
+      "time_s": 2
+    },
+    "Matcha Custard": {
+      "machine": "mixer",
+      "inputs": {
+        "Milk": 1,
+        "Egg": 1,
+        "Matcha Powder": 1
+      },
+      "time_s": 2
+    },
+    "Macaron Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Egg": 1,
+        "Almond Flour": 1
+      },
+      "time_s": 2
+    },
+    "Almond Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Almond Flour": 1
+      },
+      "time_s": 2
+    },
+    "Apricot Almond Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Almond Flour": 1,
+        "Apricot": 1
+      },
+      "time_s": 2
+    },
+    "Snack Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Starter": 1,
+        "Butter": 1
+      },
+      "time_s": 2
+    },
+    "Lean Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Starter": 1,
+        "Flour": 1
+      },
+      "time_s": 2
+    },
+    "Bread Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Starter": 1,
+        "Flour": 2
+      },
+      "time_s": 2
+    },
+    "Enriched Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Starter": 1,
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "Strawberry Enriched Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Starter": 1,
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Strawberry": 1
+      },
+      "time_s": 2
+    },
+    "Bread Loaf": {
+      "machine": "oven",
+      "inputs": {
+        "Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 1,
+        "unit_price": 30.0
+      },
+      "tier": "Easy"
+    },
+    "Flat Bread": {
+      "machine": "oven",
+      "inputs": {
+        "Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 6,
+        "unit_price": 5.0
+      },
+      "tier": "Easy"
+    },
+    "Buns": {
+      "machine": "oven",
+      "inputs": {
+        "Butter Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 4,
+        "unit_price": 12.0
+      },
+      "tier": "Easy"
+    },
+    "Cookie": {
+      "machine": "oven",
+      "inputs": {
+        "Butter Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 4,
+        "unit_price": 12.0
+      },
+      "tier": "Easy"
+    },
+    "Chocolate Chip Cookies": {
+      "machine": "oven",
+      "inputs": {
+        "Chocolate Butter Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 25.0
+      },
+      "tier": "Advanced"
+    },
+    "Buttermilk Biscuit": {
+      "machine": "oven",
+      "inputs": {
+        "Flaky Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 20.0
+      },
+      "tier": "Advanced"
+    },
+    "Muffin": {
+      "machine": "oven",
+      "inputs": {
+        "Batter": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 20.0
+      },
+      "tier": "Advanced",
+      "variants": {
+        "Chocolate": {
+          "rarity": "common",
+          "add": {
+            "Chocolate": 1
+          },
+          "unit_price": null
+        },
+        "Blueberry": {
+          "rarity": "rare",
+          "add": {
+            "Blueberry": 1
+          },
+          "unit_price": 32.0
+        },
+        "Pumpkin": {
+          "rarity": "rare",
+          "add": {
+            "Pumpkin": 1
+          },
+          "unit_price": 32.0
+        },
+        "Carrot": {
+          "rarity": "rare",
+          "add": {
+            "Carrot": 1
+          },
+          "unit_price": 32.0
+        },
+        "Banana": {
+          "rarity": "rare",
+          "add": {
+            "Banana": 1
+          },
+          "unit_price": 32.0
+        },
+        "Lemon": {
+          "rarity": "rare",
+          "add": {
+            "Lemon": 1
+          },
+          "unit_price": 32.0
+        },
+        "Orange": {
+          "rarity": "epic",
+          "add": {
+            "Orange": 1
+          },
+          "unit_price": 75.0
+        },
+        "Pear": {
+          "rarity": "epic",
+          "add": {
+            "Pear": 1
+          },
+          "unit_price": 75.0
+        }
+      }
+    },
+    "Simple Cake": {
+      "machine": "oven",
+      "inputs": {
+        "Batter": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 1,
+        "unit_price": 125.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Advanced"
+    },
+    "Waffle": {
+      "machine": "oven",
+      "inputs": {
+        "Batter": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 1,
+        "unit_price": 125.0
+      },
+      "tier": "Advanced"
+    },
+    "Baked Custard": {
+      "machine": "oven",
+      "inputs": {
+        "Custard": 1
+      },
+      "time_s": 60,
+      "sell": {
+        "units": 4,
+        "unit_price": 45.0
+      },
+      "tier": "Advanced"
+    },
+    "Pastel De Nata": {
+      "machine": "oven",
+      "inputs": {
+        "Custard": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 25.0
+      },
+      "tier": "Advanced"
+    },
+    "Meringue Kisses": {
+      "machine": "oven",
+      "inputs": {
+        "Whipped Peaks": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 20.0
+      },
+      "tier": "Advanced",
+      "variants": {
+        "Chocolate": {
+          "rarity": "common",
+          "add": {
+            "Chocolate": 1
+          },
+          "unit_price": null
+        },
+        "Lemon": {
+          "rarity": "rare",
+          "add": {
+            "Lemon": 1
+          },
+          "unit_price": 32
+        },
+        "Orange": {
+          "rarity": "epic",
+          "add": {
+            "Orange": 1
+          },
+          "unit_price": null
+        },
+        "Pear": {
+          "rarity": "epic",
+          "add": {
+            "Pear": 1
+          },
+          "unit_price": null
+        },
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": null
+        },
+        "Strawberry": {
+          "rarity": "legendary",
+          "add": {
+            "Strawberry": 1
+          },
+          "unit_price": null
+        }
+      }
+    },
+    "Croissant": {
+      "machine": "oven",
+      "inputs": {
+        "Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 68.0
+      },
+      "tier": "Hard",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 123.0
+        }
+      }
+    },
+    "Lemon Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Lemon Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 116.0
+      },
+      "tier": "Hard"
+    },
+    "Blueberry Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Blueberry Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 116.0
+      },
+      "tier": "Hard"
+    },
+    "Apricot Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Apricot Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 116.0
+      },
+      "tier": "Hard"
+    },
+    "Chocolate Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Chocolate Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 104.0
+      },
+      "tier": "Hard"
+    },
+    "Pain au Chocolat": {
+      "machine": "oven",
+      "inputs": {
+        "Chocolate Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 70.0
+      },
+      "tier": "Hard"
+    },
+    "Puff Sheet": {
+      "machine": "oven",
+      "inputs": {
+        "Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 3,
+        "unit_price": 72.0
+      },
+      "tier": "Hard"
+    },
+    "Choux Puff": {
+      "machine": "oven",
+      "inputs": {
+        "Choux Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 60.0
+      },
+      "tier": "Hard"
+    },
+    "Brownie": {
+      "machine": "oven",
+      "inputs": {
+        "Chocolate Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 71.0
+      },
+      "tier": "Hard"
+    },
+    "Pound Cake": {
+      "machine": "oven",
+      "inputs": {
+        "Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 413.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Banana Bread": {
+      "machine": "oven",
+      "inputs": {
+        "Banana Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0
+      },
+      "tier": "Hard"
+    },
+    "Lemon Loaf": {
+      "machine": "oven",
+      "inputs": {
+        "Lemon Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0
+      },
+      "tier": "Hard"
+    },
+    "Apple Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Apple Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Blueberry Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Blueberry Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Lemon Meringue Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Lemon Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Pumpkin Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Pumpkin Flaky Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Carrot Cake": {
+      "machine": "oven",
+      "inputs": {
+        "Carrot Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 450.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Hard"
+    },
+    "Anpan": {
+      "machine": "oven",
+      "inputs": {
+        "Red Bean Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 101.0
+      },
+      "tier": "Hard"
+    },
+    "Mochi": {
+      "machine": "oven",
+      "inputs": {
+        "Red Bean Custard": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 104.0
+      },
+      "tier": "Hard",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 159.0
+        }
+      }
+    },
+    "Lattice Peony Mooncake": {
+      "machine": "oven",
+      "inputs": {
+        "Red Bean Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 156.0
+      },
+      "tier": "Hard",
+      "variants": {
+        "Chocolate": {
+          "rarity": "common",
+          "add": {
+            "Chocolate": 1
+          },
+          "unit_price": null
+        },
+        "Lemon": {
+          "rarity": "rare",
+          "add": {
+            "Lemon": 1
+          },
+          "unit_price": 168.0
+        },
+        "Apricot": {
+          "rarity": "rare",
+          "add": {
+            "Apricot": 1
+          },
+          "unit_price": 168.0
+        },
+        "Pumpkin": {
+          "rarity": "rare",
+          "add": {
+            "Pumpkin": 1
+          },
+          "unit_price": 168.0
+        },
+        "Blueberry": {
+          "rarity": "rare",
+          "add": {
+            "Blueberry": 1
+          },
+          "unit_price": 168.0
+        },
+        "Apple": {
+          "rarity": "rare",
+          "add": {
+            "Apple": 1
+          },
+          "unit_price": 168.0
+        },
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 291.0
+        }
+      }
+    },
+    "Danish": {
+      "machine": "oven",
+      "inputs": {
+        "Cream Cheese Flaky Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 290.0
+      },
+      "tier": "Very Hard",
+      "variants": {
+        "Apricot": {
+          "rarity": "rare",
+          "add": {
+            "Apricot": 1
+          },
+          "unit_price": 302.0
+        },
+        "Blueberry": {
+          "rarity": "rare",
+          "add": {
+            "Blueberry": 1
+          },
+          "unit_price": 302.0
+        },
+        "Strawberry": {
+          "rarity": "legendary",
+          "add": {
+            "Strawberry": 1
+          },
+          "unit_price": 590.0
+        }
+      }
+    },
+    "Rose Pear Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Pear Butter Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 4,
+        "unit_price": 379.0
+      },
+      "tier": "Very Hard"
+    },
+    "Blondie": {
+      "machine": "oven",
+      "inputs": {
+        "Vanilla Batter": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": null,
+        "slot_unsure": true
+      },
+      "tier": "Very Hard"
+    },
+    "Cheesecake": {
+      "machine": "oven",
+      "inputs": {
+        "Cream Cheese Custard": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1400.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 1950.0
+        }
+      }
+    },
+    "Castella Cake": {
+      "machine": "oven",
+      "inputs": {
+        "Vanilla Whipped Peaks": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1400.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard"
+    },
+    "Madeleine": {
+      "machine": "oven",
+      "inputs": {
+        "Vanilla Batter": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 243.0
+      },
+      "tier": "Very Hard"
+    },
+    "Cinnamon Bun": {
+      "machine": "oven",
+      "inputs": {
+        "Cinnamon Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 213.0
+      },
+      "tier": "Very Hard"
+    },
+    "Orange Roll": {
+      "machine": "oven",
+      "inputs": {
+        "Orange Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1275.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard"
+    },
+    "Orange Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Orange Butter Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1515.0
+      },
+      "tier": "Very Hard"
+    },
+    "Pear Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Pear Flaky Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1515.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard"
+    },
+    "Matcha Bread": {
+      "machine": "oven",
+      "inputs": {
+        "Matcha Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1400.0
+      },
+      "tier": "Very Hard"
+    },
+    "Melon Pan": {
+      "machine": "oven",
+      "inputs": {
+        "Vanilla Butter Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 247.0
+      },
+      "tier": "Very Hard",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 337.0
+        }
+      }
+    },
+    "Matcha Egg Tart": {
+      "machine": "oven",
+      "inputs": {
+        "Matcha Custard": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 274.0
+      },
+      "tier": "Very Hard"
+    },
+    "Matcha Purin": {
+      "machine": "oven",
+      "inputs": {
+        "Matcha Custard": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 4,
+        "unit_price": 419.0
+      },
+      "tier": "Very Hard"
+    },
+    "Cream Puff": {
+      "machine": "assembler",
+      "inputs": {
+        "Choux Puff": 6,
+        "Whipped Peaks": 1,
+        "Vanilla": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 300.0
+      },
+      "tier": "Very Hard",
+      "variants": {
+        "Chocolate": {
+          "rarity": "common",
+          "add": {
+            "Chocolate": 1
+          },
+          "unit_price": null
+        },
+        "Lemon": {
+          "rarity": "rare",
+          "add": {
+            "Lemon": 1
+          },
+          "unit_price": 312.0
+        },
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 355.0
+        },
+        "Orange": {
+          "rarity": "epic",
+          "add": {
+            "Orange": 1
+          },
+          "unit_price": 355.0
+        },
+        "Strawberry": {
+          "rarity": "legendary",
+          "add": {
+            "Strawberry": 1
+          },
+          "unit_price": 600.0
+        }
+      }
+    },
+    "Jasmine Egg Tart": {
+      "machine": "assembler",
+      "inputs": {
+        "Matcha Egg Tart": 6,
+        "Custard": 1,
+        "Matcha Powder": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 537.0
+      },
+      "tier": "Very Hard"
+    },
+    "Mille-Feuille": {
+      "machine": "assembler",
+      "inputs": {
+        "Puff Sheet": 3,
+        "Custard": 1,
+        "Chocolate": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1300.0
+      },
+      "tier": "Very Hard",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 1860.0
+        }
+      }
+    },
+    "Napoleon Cake": {
+      "machine": "assembler",
+      "inputs": {
+        "Puff Sheet": 3,
+        "Custard": 1,
+        "Vanilla": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1590.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard"
+    },
+    "Orange Cream Bars": {
+      "machine": "assembler",
+      "inputs": {
+        "Simple Cake": 1,
+        "Whipped Peaks": 1,
+        "Orange": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1500.0,
+        "slot": "big",
+        "slices": 8,
+        "slot_unsure": true
+      },
+      "tier": "Very Hard"
+    },
+    "Pear Charlotte": {
+      "machine": "assembler",
+      "inputs": {
+        "Madeleine": 6,
+        "Whipped Peaks": 1,
+        "Pear": 2
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 3200.0,
+        "slot": "big",
+        "slices": 8,
+        "slot_unsure": true
+      },
+      "tier": "Very Hard"
+    },
+    "Wedding Cake": {
+      "machine": "assembler",
+      "inputs": {
+        "Simple Cake": 3
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1560.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Very Hard"
+    },
+    "Eclair": {
+      "machine": "assembler",
+      "inputs": {
+        "Choux Puff": 6,
+        "Custard": 1,
+        "Chocolate": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 6,
+        "unit_price": 242.0
+      },
+      "tier": "Very Hard"
+    },
+    "Macaron": {
+      "machine": "oven",
+      "inputs": {
+        "Macaron Dough": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 6,
+        "unit_price": 650.0
+      },
+      "tier": "Masterpiece",
+      "variants": {
+        "Chocolate": {
+          "rarity": "common",
+          "add": {
+            "Chocolate": 1
+          },
+          "unit_price": null
+        },
+        "Lemon": {
+          "rarity": "rare",
+          "add": {
+            "Lemon": 1
+          },
+          "unit_price": null
+        },
+        "Blueberry": {
+          "rarity": "rare",
+          "add": {
+            "Blueberry": 1
+          },
+          "unit_price": null
+        },
+        "Vanilla": {
+          "rarity": "epic",
+          "add": {
+            "Vanilla": 1
+          },
+          "unit_price": null
+        },
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": null
+        },
+        "Orange": {
+          "rarity": "epic",
+          "add": {
+            "Orange": 1
+          },
+          "unit_price": null
+        },
+        "Pear": {
+          "rarity": "epic",
+          "add": {
+            "Pear": 1
+          },
+          "unit_price": null
+        },
+        "Coffee": {
+          "rarity": "legendary",
+          "add": {
+            "Coffee": 1
+          },
+          "unit_price": null
+        },
+        "Strawberry": {
+          "rarity": "legendary",
+          "add": {
+            "Strawberry": 1
+          },
+          "unit_price": null
+        }
+      }
+    },
+    "Almond Apricot Cake": {
+      "machine": "oven",
+      "inputs": {
+        "Apricot Almond Batter": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4000.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Masterpiece"
+    },
+    "Strawberry Shortcake": {
+      "machine": "oven",
+      "inputs": {
+        "Strawberry Batter": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4650.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Masterpiece"
+    },
+    "Financier": {
+      "machine": "oven",
+      "inputs": {
+        "Almond Batter": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 6,
+        "unit_price": 655.0
+      },
+      "tier": "Masterpiece",
+      "variants": {
+        "Matcha": {
+          "rarity": "epic",
+          "add": {
+            "Matcha Powder": 1
+          },
+          "unit_price": 775.0
+        }
+      }
+    },
+    "Matcha Tiramisu": {
+      "machine": "assembler",
+      "inputs": {
+        "Madeleine": 6,
+        "Custard": 1,
+        "Matcha Powder": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4300.0,
+        "slot": "big",
+        "slices": 8,
+        "slot_unsure": true
+      },
+      "tier": "Masterpiece"
+    },
+    "Strawberry Matcha Cake": {
+      "machine": "assembler",
+      "inputs": {
+        "Simple Cake": 1,
+        "Matcha Powder": 1,
+        "Strawberry": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 5020.0,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Masterpiece"
+    },
+    "Tiramisu": {
+      "machine": "assembler",
+      "inputs": {
+        "Madeleine": 6,
+        "Custard": 1,
+        "Coffee": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 5300.0,
+        "slot": "big",
+        "slices": 8,
+        "slot_unsure": true
+      },
+      "tier": "Masterpiece"
+    },
+    "Animal Cookies": {
+      "machine": "oven",
+      "inputs": {
+        "Snack Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 6,
+        "unit_price": 8.0
+      },
+      "tier": "Easy",
+      "starter_age": 1,
+      "variants": {
+        "Cream Cheese": {
+          "rarity": "epic",
+          "add": {
+            "Cream Cheese": 1
+          },
+          "unit_price": null
+        }
+      }
+    },
+    "Sourdough Scones": {
+      "machine": "oven",
+      "inputs": {
+        "Snack Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 6,
+        "unit_price": 10.0
+      },
+      "tier": "Easy",
+      "starter_age": 2,
+      "variants": {
+        "Cream Cheese": {
+          "rarity": "epic",
+          "add": {
+            "Cream Cheese": 1
+          },
+          "unit_price": null
+        }
+      }
+    },
+    "Sourdough Breadsticks": {
+      "machine": "oven",
+      "inputs": {
+        "Lean Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 18.0
+      },
+      "tier": "Advanced",
+      "starter_age": 3,
+      "variants": {
+        "Cream Cheese": {
+          "rarity": "epic",
+          "add": {
+            "Cream Cheese": 1
+          },
+          "unit_price": null
+        }
+      }
+    },
+    "Pretzel Bun": {
+      "machine": "oven",
+      "inputs": {
+        "Lean Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 6,
+        "unit_price": 20.0
+      },
+      "tier": "Advanced",
+      "starter_age": 4
+    },
+    "Rustic Sourdough Loaf": {
+      "machine": "oven",
+      "inputs": {
+        "Bread Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 1,
+        "unit_price": 120.0
+      },
+      "tier": "Advanced",
+      "starter_age": 5
+    },
+    "Sourdough Focaccia": {
+      "machine": "oven",
+      "inputs": {
+        "Bread Dough": 1
+      },
+      "time_s": 30,
+      "sell": {
+        "units": 1,
+        "unit_price": 130.0
+      },
+      "tier": "Advanced",
+      "starter_age": 6
+    },
+    "Sourdough Bagels": {
+      "machine": "oven",
+      "inputs": {
+        "Enriched Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 6,
+        "unit_price": 68.0
+      },
+      "tier": "Hard",
+      "starter_age": 7
+    },
+    "Sourdough Brioche": {
+      "machine": "oven",
+      "inputs": {
+        "Enriched Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1200.0
+      },
+      "tier": "Hard",
+      "starter_age": 8
+    },
+    "Panettone": {
+      "machine": "oven",
+      "inputs": {
+        "Strawberry Enriched Dough": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4000.0
+      },
+      "tier": "Masterpiece",
+      "starter_age": 9
+    }
+  }
+}
