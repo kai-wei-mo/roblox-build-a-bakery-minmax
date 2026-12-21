@@ -27,8 +27,6 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const QUAL = Object.entries(g.quality), PLAIN = 1 - QUAL.reduce((s, [, q]) => s + q.chance, 0);
   const Q = PLAIN + QUAL.reduce((s, [, q]) => s + q.chance * q.mult, 0);
   console.assert(Math.abs(Q - 1.261) < 1e-9, 'quality multiplier should be 1.261 with the 3-star odds');
-  const HIDE = 'Starter';
-  const uses = n => n === HIDE || (I[n] && Object.keys(I[n].inputs).some(uses));
   const caps = { ...Object.fromEntries(Object.entries(M).map(([k, m]) => [k, m.count * 3600])), prep: 3600, you: 3600, cust: 3600 };
   const loadShare = m => { const n = m.batch || 1; return (1 + (m.extra_item_time ?? 1) * (n - 1)) / n; };
   const workOf = it => { const m = M[it.machine]; return (it.time_s || 0) * loadShare(m) / (m.speed || 1); };
@@ -80,7 +78,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
 
   const rows = [];
   for (const [name, it] of Object.entries(I)) {
-    if (!it.sell || uses(name)) continue;
+    if (!it.sell) continue;
     const opts = [[null, it.sell.unit_price, {}], ...Object.entries(it.variants || {}).map(([v, d]) => [v, d.unit_price, d.add])];
     for (const [variant, price, add] of opts) {
       const acc = newAcc();
@@ -219,7 +217,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const PLAN_SETS = [
     ['All ingredients', () => true],
     ['Common and Rare (without Anko)', n => ['common', 'rare'].includes(rar(n)) && n !== 'Anko'],
-    ['Common and Rare (with Anko), plus Matcha Powder, Orange, and Pear', n => ['common', 'rare'].includes(rar(n)) || ['Matcha Powder', 'Orange', 'Pear'].includes(n)],
+    ['Common and Rare (with Anko), plus Matcha Powder, Matcha Leaf, Orange, and Pear', n => ['common', 'rare'].includes(rar(n)) || ['Matcha Powder', 'Matcha Leaf', 'Orange', 'Pear'].includes(n)],
   ];
   const loadState = k => { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch { return {}; } };
   const saveState = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v, (_, x) => x instanceof Set ? [...x] : x)); } catch {} };
@@ -227,9 +225,9 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const plansFor = () => planCache ??= PLAN_SETS.map(([title, ok]) => [title, plans(ok)]);
 
   const MIX_PICS = ['Almond Batter', 'Flaky Dough', 'Whipped Peaks', 'Custard', 'Batter', 'Dough'];
-  const pic = n => I[n]?.machine === 'mixer' ? MIX_PICS.find(s => n.endsWith(s)) ?? n : n;
+  const pic = n => { const b = n.replace(/^\[Age \d+\] /, ''); return I[n]?.machine === 'mixer' ? MIX_PICS.find(s => b.endsWith(s)) ?? b : b; };
   const plate = (n, cls = '') => I[n] || ING[n]
-    ? `<span class="plate ${cls}"><img src="assets/${encodeURIComponent(I[n] ? pic(n) : n)}.png" alt="" onerror="const p=this.parentNode;p.classList.add('dough');p.textContent='${n[0]}'"></span>`
+    ? `<span class="plate ${cls}"><img src="assets/${encodeURIComponent(pic(n))}.png" alt="" onerror="const p=this.parentNode;p.classList.add('dough');p.textContent='${n[0]}'"></span>`
     : `<span class="plate dough ${cls}" aria-hidden="true">${n[0]}</span>`;
   const MTIP = {
     oven: () => { const m = M.oven; return `We assume level ${m.level} ovens, which hold up to ${m.batch} of the same item. Items in one oven bake one after another, but each extra item adds only ${m.extra_item_time * 100}% of one item's time, so a full oven of ${m.batch} takes ${1 + m.extra_item_time * (m.batch - 1)}× one item. Times here are real time: ovens run ${m.speed}× faster than the game's labels.`; },
@@ -253,9 +251,9 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const pct = x => Math.round(x * 100) + '%';
   const counts = Object.entries(M).map(([k, m]) => `${m.count > 1 ? m.count + ' ' : 'your '}${MNAME[k].toLowerCase()}${m.count > 1 ? 's' : ''}`);
   const TOTAL_TIP = `Real time to make one batch from scratch. ${list(counts).replace(/^./, c => c.toUpperCase())} work at the same time, so this is shorter than adding up every step.`;
-  const shown = Object.keys(I).filter(n => !uses(n));
-  const findable = [...shown, ...Object.keys(ING).filter(n => !uses(n))].sort();
-  console.assert(findable.includes('Flour') && findable.includes('Bread Loaf') && !findable.includes('Starter'), 'search should list recipes and ingredients, not Starter');
+  const shown = Object.keys(I);
+  const findable = [...shown, ...Object.keys(ING)].sort();
+  console.assert(findable.includes('Flour') && findable.includes('Bread Loaf') && findable.includes('Panettone'), 'search should list every recipe and ingredient');
   let findHits = [], findAt = 0;
   const rank = (q, name) => {
     const s = name.toLowerCase();
@@ -311,7 +309,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
     e.preventDefault(); $('#findq').focus(); drawFind();
   });
 
-  const TIERS = ['Easy', 'Advanced', 'Hard', 'Very Hard', 'Masterpiece'];
+  const TIERS = ['Easy', 'Advanced', 'Hard', 'Very Hard', 'Masterpiece', 'Sourdough'];
   function recipes() {
     const inputs = n => I[n].sell ? '' : `<span class="ins">${Object.keys(I[n].inputs).map(c => `<img src="assets/${encodeURIComponent(pic(c))}.png" alt="${c}" title="${c}" onerror="this.replaceWith('${c[0]}')">`).join('')}</span>`;
     const shelf = names => `<div class="shelf">${names.map(n => `<a href="${link(n)}">${plate(n)}<b>${n}</b>${inputs(n)}${base[n]?.profitH != null ? `<small>${money(base[n].profitH)}/h</small>` : ''}</a>`).join('')}</div>`;
@@ -321,11 +319,14 @@ fetch('data/game.json').then(r => r.json()).then(g => {
       ${TIERS.map(t => { const ns = sold.filter(n => I[n].tier === t); return ns.length ? `<h2>${t}</h2>${shelf(ns)}` : ''; }).join('')}
       <h2>Doughs, batters, and fillings</h2>
       <p class="lede" style="margin:-6px 0 16px">These can't be sold. They're steps on the way to something that can.</p>
-      ${shelf(shown.filter(n => !I[n].sell).sort())}`;
+      ${shelf(shown.filter(n => !I[n].sell).sort())}
+      <h2>Ingredients</h2>
+      ${RARITY.map(r => { const ns = Object.keys(ING).filter(n => rar(n) === r).sort((a, b) => /Starter$/.test(a) - /Starter$/.test(b) || ING[a].cost - ING[b].cost || a.localeCompare(b, undefined, { numeric: true }));
+        return ns.length ? `<h3>${r[0].toUpperCase() + r.slice(1)}</h3><div class="shelf">${ns.map(n => `<a href="${link(n)}">${plate(n)}<b>${n}</b><small>${money(ING[n].cost)}</small></a>`).join('')}</div>` : ''; }).join('')}`;
   }
 
   function tree(n, qty, root, parent) {
-    if (ING[n]) return `<div class="branch"><span class="ing"><img src="assets/${encodeURIComponent(n)}.png" alt="" onerror="this.remove()">${qty !== 1 ? `<b class="qty">${qty}×</b>` : ''}${n}<span>${money(ING[n].cost)}${ING[n].cost_derived ? '?' : ''}</span></span></div>`;
+    if (ING[n]) return `<div class="branch"><a class="ing" href="${link(n)}"><img src="assets/${encodeURIComponent(pic(n))}.png" alt="" onerror="this.remove()">${qty !== 1 ? `<b class="qty">${qty}×</b>` : ''}${n}<span>${money(ING[n].cost)}${ING[n].cost_derived ? '?' : ''}</span></a></div>`;
     const it = I[n], kids = Object.entries(it.inputs).map(([k, q]) => tree(k, q, false, n)).join('');
     return `<div class="branch"><div class="kids">${kids}</div>
       <div class="card${root ? ' root' : ''}">${plate(n)}<div><b>${qty !== 1 ? `<span class="qty">${qty}×</span>` : ''}${root ? n : `<a href="${link(n)}">${n}</a>`}</b>
@@ -346,18 +347,20 @@ fetch('data/game.json').then(r => r.json()).then(g => {
       return `<li><div class="step"><span>${mchip(it.machine)}${VERB[it.machine]} ${list(ins)} into ${k}${b !== 1 ? `, ${b} times` : ''}</span><span class="mute fills">${loadTime(it, k, lines[k])}</span></div></li>`;
     }).join('');
   }
+  const usedList = (ks, empty) => ks.length ? [['Baked goods', ks.filter(k => I[k].sell)], ['Doughs, batters, and fillings', ks.filter(k => !I[k].sell)]].filter(([, g]) => g.length)
+    .map(([h, g]) => `<h3>${h}</h3><div class="used">${g.map(k => `<a href="${link(k)}">${plate(k)}${k}</a>`).join('')}</div>`).join('') : `<p class="mute">${empty}</p>`;
   function item(n) {
-    if (ING[n] && !uses(n)) {
+    if (ING[n]) {
       const usedIn = shown.filter(k => { const acc = newAcc(); walk(k, 1, acc); return acc.ings.has(n); });
       return `<div class="head">${plate(n, 'big')}<div>
         <h1>${n}</h1>
         <div class="chips"><span class="chip">${rar(n)[0].toUpperCase() + rar(n).slice(1)}</span></div>
       </div></div>
       <dl class="facts"><div><dt>Cost</dt><dd>${money(ING[n].cost)}${ING[n].cost_derived ? '?' : ''}</dd></div><div><dt>Used in</dt><dd>${usedIn.length}</dd></div></dl>
-      <h2>Used in</h2>${usedIn.length ? `<div class="used">${usedIn.map(k => `<a href="${link(k)}">${plate(k)}${k}</a>`).join('')}</div>` : '<p class="mute">Nothing on the site uses this yet.</p>'}`;
+      <h2>Used in</h2>${usedList(usedIn, 'Nothing on the site uses this yet.')}`;
     }
     const it = I[n];
-    if (!it || uses(n)) return `<h1>Not in the book</h1><p class="lede">There's no recipe called “${n}”. Try the search box, or <a href="#">browse all recipes</a>.</p>`;
+    if (!it) return `<h1>Not in the book</h1><p class="lede">There's no recipe called “${n}”. Try the search box, or <a href="#">browse all recipes</a>.</p>`;
     const r = base[n], acc = newAcc();
     walk(n, 1, acc);
     const usedIn = shown.filter(k => I[k].inputs[n]);
@@ -380,7 +383,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
       <div class="line-wrap">${tree(n, 1, true)}</div>
       <div class="two">
         <div><h2>Steps</h2><ol class="steps">${steps(n)}</ol></div>
-        <div>${variants}<h2>Used in</h2>${usedIn.length ? `<div class="used">${usedIn.map(k => `<a href="${link(k)}">${plate(k)}${k}</a>`).join('')}</div>` : '<p class="mute">Nothing. This one goes straight to the counter.</p>'}</div>
+        <div>${variants}<h2>Used in</h2>${usedList(usedIn, 'Nothing. This one goes straight to the counter.')}</div>
       </div>`;
   }
 
@@ -429,7 +432,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const MULTI = [
     ['tier', 'Tier', 'All tiers', TIERS.map(t => [t, t])],
     ['asm', 'Machines', 'Any machines', [['yes', 'Uses assembler'], ['no', 'No assembler']]],
-    ['size', 'Display size', 'Any size', [['small', 'Small slot'], ['big8', 'Big slot, 8 pieces']]],
+    ['size', 'Display size', 'Any size', [['small', 'Small slot'], ['big1', 'Big slot, 1 piece'], ['big6', 'Big slot, 6 pieces'], ['big8', 'Big slot, 8 pieces']]],
   ];
   const sizeOf = n => isBig(n) ? 'big' + slices(n) : 'small';
   const multiLabel = ([k, name, all, opts]) => L[k].length === 0 ? all : L[k].length === 1 ? opts.find(o => o[0] === L[k][0])[1] : `${name} (${L[k].length})`;
@@ -611,8 +614,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   ]], ['Future', [
     ['Todo list items',
      `<ol>
-        <li>Items with uncertain display sizes. These still use a guess (marked “?” on their page): ${list(Object.keys(I).filter(n => I[n].sell?.slot_unsure).map(n => `${rlink(n)} (${slices(n) > 1 ? '8 slices' : 'small'})`))}.</li>
-        <li>Sourdough recipes.</li>
+        ${(u => u.length ? `<li>Items with uncertain display sizes. These still use a guess (marked “?” on their page): ${list(u.map(n => `${rlink(n)} (${slices(n) > 1 ? slices(n) + ' slices' : isBig(n) ? 'big' : 'small'})`))}.</li>` : '')(Object.keys(I).filter(n => I[n].sell?.slot_unsure))}
         <li>Holiday events.</li>
         <li>Customers who arrive as a parent and child, which is two sales. Low priority, because the effect is probably negligible.</li>
       </ol>`],

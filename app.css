@@ -102,6 +102,8 @@ h2 { font-size: 20px; font-weight: 700; margin: 40px 0 14px; }
 .qty { font-weight: 700; color: var(--strawberry); margin-right: 2px; }
 .ing { display: inline-flex; gap: 6px; align-items: baseline; padding: 4px 12px; border-radius: 999px; background: var(--box-soft); font-size: 14px; font-weight: 600; white-space: nowrap; }
 .ing span { font-weight: 400; color: var(--cocoa-mute); }
+.ing { color: var(--cocoa); }
+.ing:hover { background: var(--butter); text-decoration: none; }
 .ing img { height: 26px; align-self: center; margin: -4px 0 -4px -6px; }
 
 .two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 48px; }

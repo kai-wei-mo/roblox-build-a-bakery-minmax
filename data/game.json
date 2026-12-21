@@ -69,12 +69,6 @@
       "rarity": "common",
       "prep_s": 0
     },
-    "Starter": {
-      "cost": 0.67,
-      "rarity": "common",
-      "prep_s": 0,
-      "cost_derived": true
-    },
     "Apple": {
       "cost": 60,
       "rarity": "rare",
@@ -159,6 +153,65 @@
       "cost": 500,
       "rarity": "epic",
       "prep_s": 0
+    },
+    "Matcha Leaf": {
+      "cost": 500,
+      "rarity": "epic",
+      "prep_s": 0
+    },
+    "[Age 1] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 2] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 3] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 4] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 5] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 6] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 7] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 8] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
+    },
+    "[Age 9] Starter": {
+      "cost": 0.67,
+      "rarity": "common",
+      "prep_s": 0,
+      "cost_derived": true
     }
   },
   "items": {
@@ -521,51 +574,6 @@
         "Egg": 1,
         "Almond Flour": 1,
         "Apricot": 1
-      },
-      "time_s": 2
-    },
-    "Snack Dough": {
-      "machine": "mixer",
-      "inputs": {
-        "Starter": 1,
-        "Butter": 1
-      },
-      "time_s": 2
-    },
-    "Lean Dough": {
-      "machine": "mixer",
-      "inputs": {
-        "Starter": 1,
-        "Flour": 1
-      },
-      "time_s": 2
-    },
-    "Bread Dough": {
-      "machine": "mixer",
-      "inputs": {
-        "Starter": 1,
-        "Flour": 2
-      },
-      "time_s": 2
-    },
-    "Enriched Dough": {
-      "machine": "mixer",
-      "inputs": {
-        "Starter": 1,
-        "Flour": 1,
-        "Butter": 1,
-        "Egg": 1
-      },
-      "time_s": 2
-    },
-    "Strawberry Enriched Dough": {
-      "machine": "mixer",
-      "inputs": {
-        "Starter": 1,
-        "Flour": 1,
-        "Butter": 1,
-        "Egg": 1,
-        "Strawberry": 1
       },
       "time_s": 2
     },
@@ -1192,9 +1200,8 @@
       },
       "time_s": 405,
       "sell": {
-        "units": 1,
-        "unit_price": null,
-        "slot_unsure": true
+        "units": 6,
+        "unit_price": 243.0
       },
       "tier": "Very Hard"
     },
@@ -1407,12 +1414,12 @@
         }
       }
     },
-    "Jasmine Egg Tart": {
+    "Jasmine Matcha Egg Tart": {
       "machine": "assembler",
       "inputs": {
         "Matcha Egg Tart": 6,
         "Custard": 1,
-        "Matcha Powder": 1
+        "Matcha Leaf": 1
       },
       "time_s": 405,
       "sell": {
@@ -1472,8 +1479,7 @@
         "units": 1,
         "unit_price": 1500.0,
         "slot": "big",
-        "slices": 8,
-        "slot_unsure": true
+        "slices": 6
       },
       "tier": "Very Hard"
     },
@@ -1487,10 +1493,7 @@
       "time_s": 405,
       "sell": {
         "units": 1,
-        "unit_price": 3200.0,
-        "slot": "big",
-        "slices": 8,
-        "slot_unsure": true
+        "unit_price": 3200.0
       },
       "tier": "Very Hard"
     },
@@ -1660,8 +1663,7 @@
         "units": 1,
         "unit_price": 4300.0,
         "slot": "big",
-        "slices": 8,
-        "slot_unsure": true
+        "slices": 1
       },
       "tier": "Masterpiece"
     },
@@ -1693,22 +1695,21 @@
         "units": 1,
         "unit_price": 5300.0,
         "slot": "big",
-        "slices": 8,
-        "slot_unsure": true
+        "slices": 1
       },
       "tier": "Masterpiece"
     },
     "Animal Cookies": {
       "machine": "oven",
       "inputs": {
-        "Snack Dough": 1
+        "[Age 1] Snack Dough": 1
       },
       "time_s": 6,
       "sell": {
         "units": 6,
         "unit_price": 8.0
       },
-      "tier": "Easy",
+      "tier": "Sourdough",
       "starter_age": 1,
       "variants": {
         "Cream Cheese": {
@@ -1723,14 +1724,14 @@
     "Sourdough Scones": {
       "machine": "oven",
       "inputs": {
-        "Snack Dough": 1
+        "[Age 2] Snack Dough": 1
       },
       "time_s": 6,
       "sell": {
         "units": 6,
         "unit_price": 10.0
       },
-      "tier": "Easy",
+      "tier": "Sourdough",
       "starter_age": 2,
       "variants": {
         "Cream Cheese": {
@@ -1745,14 +1746,14 @@
     "Sourdough Breadsticks": {
       "machine": "oven",
       "inputs": {
-        "Lean Dough": 1
+        "[Age 3] Lean Dough": 1
       },
       "time_s": 30,
       "sell": {
         "units": 6,
         "unit_price": 18.0
       },
-      "tier": "Advanced",
+      "tier": "Sourdough",
       "starter_age": 3,
       "variants": {
         "Cream Cheese": {
@@ -1767,80 +1768,159 @@
     "Pretzel Bun": {
       "machine": "oven",
       "inputs": {
-        "Lean Dough": 1
+        "[Age 4] Lean Dough": 1
       },
       "time_s": 30,
       "sell": {
         "units": 6,
         "unit_price": 20.0
       },
-      "tier": "Advanced",
+      "tier": "Sourdough",
       "starter_age": 4
     },
     "Rustic Sourdough Loaf": {
       "machine": "oven",
       "inputs": {
-        "Bread Dough": 1
+        "[Age 5] Bread Dough": 1
       },
       "time_s": 30,
       "sell": {
         "units": 1,
         "unit_price": 120.0
       },
-      "tier": "Advanced",
+      "tier": "Sourdough",
       "starter_age": 5
     },
     "Sourdough Focaccia": {
       "machine": "oven",
       "inputs": {
-        "Bread Dough": 1
+        "[Age 6] Bread Dough": 1
       },
       "time_s": 30,
       "sell": {
         "units": 1,
         "unit_price": 130.0
       },
-      "tier": "Advanced",
+      "tier": "Sourdough",
       "starter_age": 6
     },
     "Sourdough Bagels": {
       "machine": "oven",
       "inputs": {
-        "Enriched Dough": 1
+        "[Age 7] Enriched Dough": 1
       },
       "time_s": 105,
       "sell": {
         "units": 6,
         "unit_price": 68.0
       },
-      "tier": "Hard",
+      "tier": "Sourdough",
       "starter_age": 7
     },
     "Sourdough Brioche": {
       "machine": "oven",
       "inputs": {
-        "Enriched Dough": 1
+        "[Age 8] Enriched Dough": 1
       },
       "time_s": 405,
       "sell": {
         "units": 1,
         "unit_price": 1200.0
       },
-      "tier": "Hard",
+      "tier": "Sourdough",
       "starter_age": 8
     },
     "Panettone": {
       "machine": "oven",
       "inputs": {
-        "Strawberry Enriched Dough": 1
+        "[Age 9] Strawberry Enriched Dough": 1
       },
       "time_s": 900,
       "sell": {
         "units": 1,
         "unit_price": 4000.0
       },
-      "tier": "Masterpiece",
+      "tier": "Sourdough",
       "starter_age": 9
+    },
+    "[Age 1] Snack Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 1] Starter": 1,
+        "Butter": 1
+      },
+      "time_s": 2
+    },
+    "[Age 2] Snack Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 2] Starter": 1,
+        "Butter": 1
+      },
+      "time_s": 2
+    },
+    "[Age 3] Lean Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 3] Starter": 1,
+        "Flour": 1
+      },
+      "time_s": 2
+    },
+    "[Age 4] Lean Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 4] Starter": 1,
+        "Flour": 1
+      },
+      "time_s": 2
+    },
+    "[Age 5] Bread Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 5] Starter": 1,
+        "Flour": 2
+      },
+      "time_s": 2
+    },
+    "[Age 6] Bread Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 6] Starter": 1,
+        "Flour": 2
+      },
+      "time_s": 2
+    },
+    "[Age 7] Enriched Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 7] Starter": 1,
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "[Age 8] Enriched Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 8] Starter": 1,
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1
+      },
+      "time_s": 2
+    },
+    "[Age 9] Strawberry Enriched Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "[Age 9] Starter": 1,
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Strawberry": 1
+      },
+      "time_s": 2
     }
   }
 }
