@@ -1843,7 +1843,9 @@
       "time_s": 900,
       "sell": {
         "units": 1,
-        "unit_price": 4000.0
+        "unit_price": 4000.0,
+        "slot": "big",
+        "slices": 8
       },
       "tier": "Sourdough",
       "starter_age": 9

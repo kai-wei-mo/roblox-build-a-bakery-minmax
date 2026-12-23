@@ -37,9 +37,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const newAcc = () => ({ touch: 0, cost: 0, sec: {}, work: {}, ovh: {}, ings: new Set(), missing: new Set() });
   function walk(n, mult, acc) {
     if (ING[n]) { acc.cost += mult * ING[n].cost; acc.ings.add(n); if (ING[n].prep_s) acc.sec.prep = (acc.sec.prep || 0) + mult * ING[n].prep_s; return; }
-    console.log(n);
     const it = I[n], k = it.machine, w = mult * workOf(it), o = mult * ovhOf(it);
-    console.log(it);
     if (it.time_s == null) acc.missing.add(n);
     acc.work[k] = (acc.work[k] || 0) + w; acc.ovh[k] = (acc.ovh[k] || 0) + o; acc.sec[k] = (acc.sec[k] || 0) + w + o; acc.sec.you = (acc.sec.you || 0) + o; acc.touch += mult / (M[k].batch || 1);
     for (const [c, q] of Object.entries(it.inputs)) walk(c, mult * q / units(c), acc);
