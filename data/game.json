@@ -212,6 +212,11 @@
       "rarity": "common",
       "prep_s": 0,
       "cost_derived": true
+    },
+    "Gingerbread Spice": {
+      "cost": 200,
+      "rarity": "rare",
+      "prep_s": 0
     }
   },
   "items": {
@@ -1919,6 +1924,267 @@
         "Butter": 1,
         "Egg": 1,
         "Strawberry": 1
+      },
+      "time_s": 2
+    },
+    "Gingerbread People": {
+      "machine": "oven",
+      "inputs": {
+        "Gingerbread Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 1,
+        "unit_price": 254,
+        "slot": "big",
+        "slices": 3
+      },
+      "tier": "Winter"
+    },
+    "Gingerbread Loaf": {
+      "machine": "oven",
+      "inputs": {
+        "Gingerbread Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 590
+      },
+      "tier": "Winter"
+    },
+    "Gingerbread Sheet": {
+      "machine": "oven",
+      "inputs": {
+        "Gingerbread Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 3,
+        "unit_price": 152
+      },
+      "tier": "Winter"
+    },
+    "Snickerdoodles": {
+      "machine": "oven",
+      "inputs": {
+        "Cinnamon Butter Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 493,
+        "slot": "big",
+        "slices": 4
+      },
+      "tier": "Winter"
+    },
+    "Mince Pie": {
+      "machine": "oven",
+      "inputs": {
+        "Apple Butter Dough": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 4,
+        "unit_price": 116
+      },
+      "tier": "Winter"
+    },
+    "Rosca de Reyes": {
+      "machine": "oven",
+      "inputs": {
+        "Orange Pear Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1900,
+        "slot": "big",
+        "slices": 4
+      },
+      "tier": "Winter"
+    },
+    "Christmas Fruitcake": {
+      "machine": "oven",
+      "inputs": {
+        "Apple Apricot Batter": 1
+      },
+      "time_s": 105,
+      "sell": {
+        "units": 1,
+        "unit_price": 536,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Winter"
+    },
+    "Apple Strudel": {
+      "machine": "oven",
+      "inputs": {
+        "Apple Cinnamon Flaky Dough": 1
+      },
+      "time_s": 6,
+      "sell": {
+        "units": 1,
+        "unit_price": 756,
+        "slot": "big",
+        "slices": 8
+      },
+      "tier": "Winter"
+    },
+    "Galette des Rois": {
+      "machine": "oven",
+      "inputs": {
+        "Vanilla Flaky Dough": 1
+      },
+      "time_s": 405,
+      "sell": {
+        "units": 1,
+        "unit_price": 1520
+      },
+      "tier": "Winter"
+    },
+    "Linzer Cookies": {
+      "machine": "oven",
+      "inputs": {
+        "Blueberry Almond Batter": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4000,
+        "slot": "big",
+        "slices": 4
+      },
+      "tier": "Winter"
+    },
+    "Cinnamon Almond Bars": {
+      "machine": "oven",
+      "inputs": {
+        "Cinnamon Almond Batter": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 4500,
+        "slot": "big",
+        "slices": 6
+      },
+      "tier": "Winter"
+    },
+    "Gingerbread Cottage": {
+      "machine": "assembler",
+      "inputs": {
+        "Gingerbread Sheet": 3,
+        "Whipped Peaks": 1,
+        "Gingerbread People": 1
+      },
+      "time_s": 900,
+      "sell": {
+        "units": 1,
+        "unit_price": 3080
+      },
+      "tier": "Winter"
+    },
+    "Gingerbread Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Gingerbread Spice": 1
+      },
+      "time_s": 2
+    },
+    "Gingerbread Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Gingerbread Spice": 1
+      },
+      "time_s": 2
+    },
+    "Gingerbread Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Gingerbread Spice": 1
+      },
+      "time_s": 2
+    },
+    "Cinnamon Butter Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Cinnamon": 1
+      },
+      "time_s": 2
+    },
+    "Orange Pear Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Orange": 1,
+        "Pear": 1
+      },
+      "time_s": 2
+    },
+    "Apple Apricot Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Apricot": 1,
+        "Apple": 1
+      },
+      "time_s": 2
+    },
+    "Apple Cinnamon Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Apple": 1,
+        "Cinnamon": 1
+      },
+      "time_s": 2
+    },
+    "Vanilla Flaky Dough": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Milk": 1,
+        "Butter": 1,
+        "Vanilla": 1
+      },
+      "time_s": 2
+    },
+    "Blueberry Almond Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Almond Flour": 1,
+        "Blueberry": 1
+      },
+      "time_s": 2
+    },
+    "Cinnamon Almond Batter": {
+      "machine": "mixer",
+      "inputs": {
+        "Flour": 1,
+        "Butter": 1,
+        "Egg": 1,
+        "Almond Flour": 1,
+        "Cinnamon": 1
       },
       "time_s": 2
     }

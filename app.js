@@ -37,7 +37,9 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const newAcc = () => ({ touch: 0, cost: 0, sec: {}, work: {}, ovh: {}, ings: new Set(), missing: new Set() });
   function walk(n, mult, acc) {
     if (ING[n]) { acc.cost += mult * ING[n].cost; acc.ings.add(n); if (ING[n].prep_s) acc.sec.prep = (acc.sec.prep || 0) + mult * ING[n].prep_s; return; }
+    console.log(n);
     const it = I[n], k = it.machine, w = mult * workOf(it), o = mult * ovhOf(it);
+    console.log(it);
     if (it.time_s == null) acc.missing.add(n);
     acc.work[k] = (acc.work[k] || 0) + w; acc.ovh[k] = (acc.ovh[k] || 0) + o; acc.sec[k] = (acc.sec[k] || 0) + w + o; acc.sec.you = (acc.sec.you || 0) + o; acc.touch += mult / (M[k].batch || 1);
     for (const [c, q] of Object.entries(it.inputs)) walk(c, mult * q / units(c), acc);
@@ -309,7 +311,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
     e.preventDefault(); $('#findq').focus(); drawFind();
   });
 
-  const TIERS = ['Easy', 'Advanced', 'Hard', 'Very Hard', 'Masterpiece', 'Sourdough'];
+  const TIERS = ['Easy', 'Advanced', 'Hard', 'Very Hard', 'Masterpiece', 'Sourdough', 'Winter'];
   function recipes() {
     const inputs = n => I[n].sell ? '' : `<span class="ins">${Object.keys(I[n].inputs).map(c => `<img src="assets/${encodeURIComponent(pic(c))}.png" alt="${c}" title="${c}" onerror="this.replaceWith('${c[0]}')">`).join('')}</span>`;
     const shelf = names => `<div class="shelf">${names.map(n => `<a href="${link(n)}">${plate(n)}<b>${n}</b>${inputs(n)}${base[n]?.profitH != null ? `<small>${money(base[n].profitH)}/h</small>` : ''}</a>`).join('')}</div>`;
@@ -432,7 +434,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const MULTI = [
     ['tier', 'Tier', 'All tiers', TIERS.map(t => [t, t])],
     ['asm', 'Machines', 'Any machines', [['yes', 'Uses assembler'], ['no', 'No assembler']]],
-    ['size', 'Display size', 'Any size', [['small', 'Small slot'], ['big1', 'Big slot, 1 piece'], ['big6', 'Big slot, 6 pieces'], ['big8', 'Big slot, 8 pieces']]],
+    ['size', 'Display size', 'Any size', [['small', 'Small slot'], ['big1', 'Big slot, 1 piece'], ['big3', 'Big slot, 3 piece'], ['big4', 'Big slot, 4 piece'], ['big6', 'Big slot, 6 pieces'], ['big8', 'Big slot, 8 pieces']]],
   ];
   const sizeOf = n => isBig(n) ? 'big' + slices(n) : 'small';
   const multiLabel = ([k, name, all, opts]) => L[k].length === 0 ? all : L[k].length === 1 ? opts.find(o => o[0] === L[k][0])[1] : `${name} (${L[k].length})`;
