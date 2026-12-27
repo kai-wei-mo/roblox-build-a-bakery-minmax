@@ -321,7 +321,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
       <p class="lede" style="margin:-6px 0 16px">These can't be sold. They're steps on the way to something that can.</p>
       ${shelf(shown.filter(n => !I[n].sell).sort())}
       <h2>Ingredients</h2>
-      ${RARITY.map(r => { const ns = Object.keys(ING).filter(n => rar(n) === r).sort((a, b) => /Starter$/.test(a) - /Starter$/.test(b) || ING[a].cost - ING[b].cost || a.localeCompare(b, undefined, { numeric: true }));
+      ${RARITY.map(r => { const ns = Object.keys(ING).filter(n => rar(n) === r).sort((a, b) => ING[a].cost - ING[b].cost || a.localeCompare(b, undefined, { numeric: true }));
         return ns.length ? `<h3>${r[0].toUpperCase() + r.slice(1)}</h3><div class="shelf">${ns.map(n => `<a href="${link(n)}">${plate(n)}<b>${n}</b><small>${money(ING[n].cost)}</small></a>`).join('')}</div>` : ''; }).join('')}`;
   }
 
@@ -425,7 +425,7 @@ fetch('data/game.json').then(r => r.json()).then(g => {
   const saveView = () => saveState(VIEW_KEY, view);
   const shownCols = () => [COLS[0], ...view.order.filter(k => !view.hidden.includes(k)).map(col)];
 
-  const RARITY = ['common', 'rare', 'epic', 'legendary'];
+  const RARITY = ['common', 'rare', 'epic', 'legendary', 'sourdough'];
   const USED_INGS = [...new Set(rows.flatMap(r => [...r.ings]))];
   const LDEF = () => ({ sort: 'profitH', asc: false, q: '', tier: [], asm: [], size: [], variants: false, off: new Set() });
   const LKEY = 'bakery-minmax.ledger-filters';
