@@ -1,7 +1,6 @@
 name: Container Image
 
 on:
-  pull_request:
   push:
     tags:
       - "[0-9]+.[0-9]+.[0-9]+"
@@ -11,7 +10,7 @@ on:
   workflow_dispatch:
 
 concurrency:
-  group: container-image-${{ github.event.pull_request.number || github.ref }}
+  group: container-image-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
